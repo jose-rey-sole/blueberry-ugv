@@ -1,0 +1,36 @@
+{
+  "datos": {
+    "prueba_imagenes": 300,
+    "prueba_con_clorosis": 150,
+    "prueba_instancias": 421,
+    "hsv_ajustado_en_val": {
+      "minimo": [
+        25,
+        140,
+        90
+      ],
+      "matiz_max": 38
+    }
+  },
+  "YOLO11n": {
+    "umbral_fijado_en_val": 0.132,
+    "mAP50_11puntos": 0.9001087253718386,
+    "VP": 389,
+    "FP": 49,
+    "FN": 32,
+    "precision": 0.8881278538812786,
+    "sensibilidad": 0.9239904988123515,
+    "F1": 0.9057043073341093,
+    "mAP50_ultralytics_101puntos": 0.9616413453906781
+  },
+  "HSV": {
+    "umbral_fijado_en_val": 0.067,
+    "mAP50_11puntos": 0.6628319988429258,
+    "VP": 293,
+    "FP": 101,
+    "FN": 128,
+    "precision": 0.7436548223350253,
+    "sensibilidad": 0.6959619952494062,
+    "F1": 0.7190184049079755
+  }
+}

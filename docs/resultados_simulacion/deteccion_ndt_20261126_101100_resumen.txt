@@ -1,0 +1,7 @@
+Racimos con clorosis en el mundo: 61 (observables desde los pasillos: 46)
+Hallazgos confirmados: 75
+Racimos observables encontrados: 46/46
+Hallazgos sin racimo a menos de 0.5 m (falsos o duplicados): 18
+K6 error 2D: mediana 0.036  P95 0.182  max 0.234 m (n=57)
+Observaciones: 3866 {'fuera_de_alcance': 2134, 'localizada': 1732}
+Latencia YOLO mediana: 4.5 ms

@@ -1,0 +1,6 @@
+Configuracion: ndt
+Avance en la ruta: 23 %
+Error de pose SLAM:      RMSE 0.009  P95 0.015  max 0.029 m  (n=519)
+Error de odometria EKF:  RMSE 0.001  P95 0.002  max 0.003 m  (n=519)
+Error lateral en rectas: RMSE 0.015  P95 0.024  max 0.027 m  (n=383)
+Error lateral en giros:  sin datos

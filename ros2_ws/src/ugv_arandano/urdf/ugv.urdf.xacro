@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<robot name="ugv_arandano" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Geometria visual y posiciones de rueda tomadas del ensamblaje CAD. Masas y sensores son supuestos. -->
+  <xacro:property name="r" value="0.0607"/>           <!-- radio de rueda (CAD 121.5 mm) -->
+  <xacro:property name="ancho" value="0.0535"/>
+  <xacro:property name="bx" value="0.125"/>           <!-- mitad de la batalla (CAD 250 mm) -->
+  <xacro:property name="by" value="0.15525"/>         <!-- mitad de la trocha (CAD 310.5 mm) -->
+  <xacro:property name="m_chasis" value="5.5"/>
+  <xacro:property name="m_rueda" value="0.35"/>
+  <xacro:arg name="trocha_efectiva" default="0.47"/>
+
+  <xacro:macro name="inercia_caja" params="m x y z cx:=0 cy:=0 cz:=0">
+    <inertial><origin xyz="${cx} ${cy} ${cz}"/><mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" iyy="${m*(x*x+z*z)/12}" izz="${m*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
+  <material name="gris"><color rgba="0.55 0.56 0.50 1"/></material>
+  <material name="negro"><color rgba="0.04 0.04 0.04 1"/></material>
+
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 ${r}"/>
+  </joint>
+  <link name="base_link">
+    <visual><geometry><mesh filename="package://ugv_arandano/meshes/carroceria_gris.stl"/></geometry><material name="gris"/></visual>
+    <collision><origin xyz="0.025 -0.0025 0.083"/><geometry><box size="0.39 0.25 0.12"/></geometry></collision>
+    <xacro:inercia_caja m="${m_chasis}" x="0.39" y="0.25" z="0.12" cx="0.0" cz="0.05"/>
+  </link>
+
+  <!-- partes negras en un link aparte para que Gazebo conserve su color -->
+  <link name="detalles_link">
+  <visual><geometry><mesh filename="package://ugv_arandano/meshes/carroceria_negra.stl"/></geometry><material name="negro"/></visual>
+    <inertial><mass value="0.001"/><inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="detalles_joint" type="fixed"><parent link="base_link"/><child link="detalles_link"/></joint>
+  <gazebo reference="detalles_link"><material>Gazebo/FlatBlack</material></gazebo>
+  <gazebo reference="base_link"><material>Gazebo/Grey</material></gazebo>
+
+  <xacro:macro name="rueda" params="nombre x y">
+    <link name="${nombre}">
+      <visual><origin xyz="0 ${ancho/2} 0" rpy="${pi/2} 0 0"/>
+        <geometry><mesh filename="package://ugv_arandano/meshes/rueda.stl"/></geometry><material name="negro"/></visual>
+      <collision><origin rpy="${pi/2} 0 0"/><geometry><cylinder radius="${r}" length="${ancho}"/></geometry></collision>
+      <inertial><mass value="${m_rueda}"/>
+        <inertia ixx="${m_rueda*(3*r*r+ancho*ancho)/12}" iyy="${m_rueda*r*r/2}" izz="${m_rueda*(3*r*r+ancho*ancho)/12}" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+    </link>
+    <joint name="${nombre}_joint" type="continuous">
+      <parent link="base_link"/><child link="${nombre}"/><origin xyz="${x} ${y} 0"/><axis xyz="0 1 0"/>
+    </joint>
+    <gazebo reference="${nombre}">
+      <mu1>0.7</mu1><mu2>0.7</mu2><kp>500000.0</kp><kd>50.0</kd><minDepth>0.001</minDepth><maxVel>0.1</maxVel>
+      <material>Gazebo/FlatBlack</material>
+    </gazebo>
+  </xacro:macro>
+  <xacro:rueda nombre="rueda_di" x="${bx}"  y="${by}"/>
+  <xacro:rueda nombre="rueda_dd" x="${bx}"  y="${-by}"/>
+  <xacro:rueda nombre="rueda_ti" x="${-bx}" y="${by}"/>
+  <xacro:rueda nombre="rueda_td" x="${-bx}" y="${-by}"/>
+
+  <!-- LiDAR 3D (referencia Livox Mid-360) sobre el arco -->
+  <link name="lidar_link">
+    <visual><geometry><cylinder radius="0.0325" length="0.06"/></geometry><material name="negro"/></visual>
+    <xacro:inercia_caja m="0.265" x="0.065" y="0.065" z="0.06"/>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/><child link="lidar_link"/><origin xyz="-0.055 -0.0025 0.2694"/>
+  </joint>
+
+  <!-- IMU -->
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="0 0 0.05"/></joint>
+
+  <!-- Camaras RGB-D hacia el follaje de ambos lados -->
+  <xacro:macro name="camara" params="nombre y yaw">
+    <link name="${nombre}_link">
+      <visual><geometry><box size="0.025 0.09 0.025"/></geometry><material name="negro"/></visual>
+      <xacro:inercia_caja m="0.1" x="0.025" y="0.09" z="0.025"/>
+    </link>
+    <joint name="${nombre}_joint" type="fixed">
+      <parent link="base_link"/><child link="${nombre}_link"/><origin xyz="-0.055 ${y} 0.19" rpy="0 0 ${yaw}"/>
+    </joint>
+    <link name="${nombre}_optical_frame"/>
+    <joint name="${nombre}_optical_joint" type="fixed">
+      <parent link="${nombre}_link"/><child link="${nombre}_optical_frame"/><origin rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+    <gazebo reference="${nombre}_link">
+      <material>Gazebo/FlatBlack</material>
+      <sensor name="${nombre}" type="depth">
+        <always_on>true</always_on><update_rate>5</update_rate>
+        <camera><horizontal_fov>1.2043</horizontal_fov>
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>8.0</far></clip></camera>
+        <plugin name="${nombre}_plugin" filename="libgazebo_ros_camera.so">
+          <ros><namespace>/</namespace></ros>
+          <camera_name>${nombre}</camera_name><frame_name>${nombre}_optical_frame</frame_name>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+  <xacro:camara nombre="camara_izq" y="0.075"  yaw="${pi/2}"/>
+  <xacro:camara nombre="camara_der" y="-0.080" yaw="${-pi/2}"/>
+
+  <gazebo reference="base_link"><selfCollide>false</selfCollide></gazebo>
+  <gazebo reference="lidar_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+
+  <gazebo reference="lidar_link">
+    <material>Gazebo/FlatBlack</material>
+    <sensor name="lidar" type="ray">
+      <always_on>true</always_on><update_rate>10</update_rate><visualize>false</visualize>
+      <ray>
+        <scan>
+          <horizontal><samples>450</samples><resolution>1</resolution><min_angle>-3.14159</min_angle><max_angle>3.12763</max_angle></horizontal>
+          <vertical><samples>24</samples><resolution>1</resolution><min_angle>-0.12217</min_angle><max_angle>0.90757</max_angle></vertical>
+        </scan>
+        <range><min>0.30</min><max>30.0</max><resolution>0.01</resolution></range>
+        <noise><type>gaussian</type><mean>0</mean><stddev>0.02</stddev></noise>
+      </ray>
+      <plugin name="lidar_plugin" filename="libgazebo_ros_ray_sensor.so">
+        <ros><remapping>~/out:=points</remapping></ros>
+        <output_type>sensor_msgs/PointCloud2</output_type><frame_name>lidar_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <always_on>true</always_on><update_rate>100</update_rate>
+      <imu><angular_velocity>
+        <x><noise type="gaussian"><stddev>0.002</stddev></noise></x>
+        <y><noise type="gaussian"><stddev>0.002</stddev></noise></y>
+        <z><noise type="gaussian"><stddev>0.002</stddev><bias_mean>0.0005</bias_mean></noise></z>
+      </angular_velocity><linear_acceleration>
+        <x><noise type="gaussian"><stddev>0.02</stddev></noise></x>
+        <y><noise type="gaussian"><stddev>0.02</stddev></noise></y>
+        <z><noise type="gaussian"><stddev>0.02</stddev></noise></z>
+      </linear_acceleration></imu>
+      <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+        <ros><remapping>~/out:=imu</remapping></ros>
+        <initial_orientation_as_reference>false</initial_orientation_as_reference><frame_name>imu_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <!-- Traccion en las 4 ruedas (skid-steer); la odometria sale de los encoders simulados -->
+    <plugin name="traccion" filename="libgazebo_ros_diff_drive.so">
+      <update_rate>50</update_rate><num_wheel_pairs>2</num_wheel_pairs>
+      <left_joint>rueda_di_joint</left_joint><right_joint>rueda_dd_joint</right_joint>
+      <left_joint>rueda_ti_joint</left_joint><right_joint>rueda_td_joint</right_joint>
+      <wheel_separation>$(arg trocha_efectiva)</wheel_separation><wheel_separation>$(arg trocha_efectiva)</wheel_separation>
+      <wheel_diameter>${2*r}</wheel_diameter><wheel_diameter>${2*r}</wheel_diameter>
+      <max_wheel_torque>3.0</max_wheel_torque><max_wheel_acceleration>8.0</max_wheel_acceleration>
+      <publish_odom>true</publish_odom><publish_odom_tf>false</publish_odom_tf><publish_wheel_tf>false</publish_wheel_tf>
+      <odometry_source>0</odometry_source><odometry_frame>odom</odometry_frame><robot_base_frame>base_footprint</robot_base_frame>
+    </plugin>
+    <plugin name="estados" filename="libgazebo_ros_joint_state_publisher.so">
+      <update_rate>30</update_rate>
+      <joint_name>rueda_di_joint</joint_name><joint_name>rueda_dd_joint</joint_name>
+      <joint_name>rueda_ti_joint</joint_name><joint_name>rueda_td_joint</joint_name>
+    </plugin>
+    <!-- Pose real del simulador: referencia independiente del SLAM (K4 y K6) -->
+    <plugin name="verdad" filename="libgazebo_ros_p3d.so">
+      <ros><remapping>odom:=ground_truth</remapping></ros>
+      <body_name>base_footprint</body_name><frame_name>world</frame_name><update_rate>30</update_rate>
+    </plugin>
+  </gazebo>
+</robot>

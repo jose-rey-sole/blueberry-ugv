@@ -1,0 +1,23 @@
+# Compilación de ROS 2
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Resultados generados por la simulación
+results/
+
+# Detector: entorno, datos, pesos y configuración local
+vision/venv_yolo/
+vision/dataset/
+vision/mundos/
+vision/runs/
+vision/modelo/
+vision/config/
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+
+# Local
+.env

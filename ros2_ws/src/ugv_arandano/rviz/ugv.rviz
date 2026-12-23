@@ -1,0 +1,181 @@
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grilla
+    Enabled: true
+    Value: true
+    Plane Cell Count: 40
+  - Class: rviz_default_plugins/RobotModel
+    Name: UGV
+    Enabled: true
+    Value: true
+    Description Topic:
+      Value: /robot_description
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Transient Local
+      Reliability Policy: Reliable
+  - Class: rviz_default_plugins/Map
+    Name: Mapa SLAM Toolbox
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /map
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Transient Local
+      Reliability Policy: Reliable
+    Alpha: 0.7
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Mapa NDT
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /slam/mapa_nube
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Transient Local
+      Reliability Policy: Reliable
+    Size (m): 0.04
+    Style: Boxes
+    Color Transformer: AxisColor
+    Axis: Z
+  - Class: rviz_default_plugins/PointCloud2
+    Name: LiDAR 3D
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /points
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Volatile
+      Reliability Policy: Best Effort
+    Size (m): 0.02
+    Style: Points
+    Color Transformer: FlatColor
+    Color: 255; 255; 255
+    Size (Pixels): 2
+  - Class: rviz_default_plugins/LaserScan
+    Name: Scan 2D
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /scan
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Volatile
+      Reliability Policy: Reliable
+    Size (m): 0.05
+    Color Transformer: FlatColor
+    Color: 255; 40; 40
+  - Class: rviz_default_plugins/Path
+    Name: Ruta de mision
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /mision/ruta
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Transient Local
+      Reliability Policy: Reliable
+    Color: 0; 200; 255
+  - Class: rviz_default_plugins/Path
+    Name: Trayectoria NDT
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /slam/ruta
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Volatile
+      Reliability Policy: Reliable
+    Color: 255; 200; 0
+  - Class: rviz_default_plugins/Path
+    Name: Plan Nav2
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /plan
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Volatile
+      Reliability Policy: Reliable
+    Color: 0; 255; 0
+  - Class: rviz_default_plugins/Map
+    Name: Costmap local
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /local_costmap/costmap
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Transient Local
+      Reliability Policy: Reliable
+    Alpha: 0.4
+    Color Scheme: costmap
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Hallazgos de clorosis
+    Topic:
+      Value: /deteccion/marcadores
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Transient Local
+      Reliability Policy: Reliable
+    Enabled: true
+    Value: true
+  - Class: rviz_default_plugins/Image
+    Name: Deteccion YOLO
+    Topic:
+      Value: /deteccion/imagen
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Volatile
+      Reliability Policy: Reliable
+    Enabled: false
+    Value: false
+  - Class: rviz_default_plugins/Image
+    Name: Camara izq
+    Topic:
+      Value: /camara_izq/image_raw
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Volatile
+      Reliability Policy: Best Effort
+    Enabled: false
+    Value: false
+  - Class: rviz_default_plugins/Image
+    Name: Camara der
+    Topic:
+      Value: /camara_der/image_raw
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Volatile
+      Reliability Policy: Best Effort
+    Enabled: false
+    Value: false
+  Global Options:
+    Fixed Frame: map
+    Background Color: 48; 48; 48
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Value: /goal_pose
+      Depth: 5
+      History Policy: Keep Last
+      Durability Policy: Volatile
+      Reliability Policy: Reliable
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 26
+      Pitch: 1.5697
+      Yaw: 3.1416
+      Focal Point:
+        X: 8
+        Y: 2.2
+        Z: 0
+Window Geometry:
+  Width: 1090
+  Height: 1370

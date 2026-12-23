@@ -1,0 +1,9 @@
+# Versiones con las que se corrio el entrenamiento y la evaluacion (Python 3.10).
+# Ultralytics se distribuye bajo AGPL-3.0.
+ultralytics==8.4.219
+torch==2.11.0
+torchvision==0.26.0
+numpy==1.26.4
+Pillow==9.0.1
+PyYAML==5.4.1
+matplotlib==3.10.9

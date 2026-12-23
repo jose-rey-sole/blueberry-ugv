@@ -1,0 +1,6 @@
+Configuracion: toolbox
+Avance en la ruta: 100 %
+Error de pose SLAM:      RMSE 0.018  P95 0.031  max 0.053 m  (n=2002)
+Error de odometria EKF:  RMSE 0.060  P95 0.104  max 0.111 m  (n=2002)
+Error lateral en rectas: RMSE 0.018  P95 0.027  max 0.034 m  (n=1373)
+Error lateral en giros:  RMSE 0.039  P95 0.065  max 0.073 m  (n=224)
