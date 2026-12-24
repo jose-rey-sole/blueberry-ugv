@@ -5,6 +5,10 @@
 Un vehículo terrestre pensado para recorrer sin GPS los pasillos de un cultivo de arándano, detectar clorosis en
 el follaje y registrar dónde está cada hallazgo.
 
+![Misión en simulación: vehículo en Gazebo, mapa SLAM en RViz y detección de clorosis](media/demo_simulacion.gif)
+
+*Simulación en Gazebo, video acelerado: recorrido del vehículo, mapa de SLAM en RViz y detector YOLO11n.*
+
 | | |
 |---|---|
 | ![Pasillo simulado](media/pasillo_simulado.png) | ![Plantas simuladas con clorosis](media/plantas_simuladas_clorosis.png) |
